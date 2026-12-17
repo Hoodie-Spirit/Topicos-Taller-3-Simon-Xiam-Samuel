@@ -73,24 +73,21 @@ function sample_code_generator(sample: { status: sample_status; property: sample
     return `${sCode}-${pCode}-${lCode}-${ucode}`;
 }
 
-function title_and_description_generator(sample: { status: sample_status; property: sample_property; local: sample_local; date: Date }): { title: string; description: string }{
+function title_and_description_generator(sample: { status: sample_status; property: sample_property; local: sample_local; date: Date; code: string }): { title: string; description: string }{
     
-    let title = "Muestra " + sample.property + " " + sample.status + "de";
+    let title = "Muestra " + sample.property + " " + sample.status + " " + sample.code;
 
     let description = "En " + sample.date.toLocaleDateString() + ", Esta es una muestra geologica extraida de";
 
     switch(sample.local){
         case sample_local.CraterNorth:
             description += "l Cráter Norte. ";
-            title += "l Cráter Norte. ";
             break;
         case sample_local.SubsoilAlpha:
             description += "l Subsuelo Alpha. ";
-            title += "l Subsuelo Alpha. ";
             break;
         case sample_local.AbyssalZone:
             description += " la Zona Abisal. ";
-            title += " la Zona Abisal. ";
             break;
     }
 
@@ -127,6 +124,8 @@ function title_and_description_generator(sample: { status: sample_status; proper
             description += "siendo Decomisionada.";
             break;
     }
+
+    description += " Su código de muestra es: " + sample.code + ".";
 
     return { title, description };
 }
