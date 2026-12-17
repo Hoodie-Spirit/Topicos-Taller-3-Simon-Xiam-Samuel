@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExoLab | Catálogo de Muestras Planetarias</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Encabezado principal -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="status-dot"></span>
+        <div>
+          <h1>ExoLab // Base Científica</h1>
+          <p class="subtitle">Sistema de Catalogación de Muestras Geológicas y Anomalías Biológicas</p>
+        </div>
+      </div>
+
+      <!-- Selector de API (REST / GraphQL) -->
+      <div class="api-switcher" role="group" aria-label="Selector de API">
+        <button type="button" class="api-btn active" data-api="rest">API REST</button>
+        <button type="button" class="api-btn" data-api="graphql">API GraphQL</button>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <!-- Panel izquierdo: Formulario de creación / edición -->
+      <section class="card form-panel">
+        <h2 id="form-title">Registrar Nueva Muestra</h2>
+        <form id="sample-form">
+          <!-- Campo oculto para manejar el ID al editar -->
+          <input type="hidden" id="sample-id" name="id" />
+
+          <div class="form-group">
+            <label for="title">Título de la muestra</label>
+            <input
+              type="text"
+              id="title"
+              name="title"
+              placeholder="Ej. Cristal Resonante X-09"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="description">Descripción</label>
+            <textarea
+              id="description"
+              name="description"
+              rows="3"
+              placeholder="Detalles de hallazgo, comportamiento o composición preliminar..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="status">Estado actual</label>
+              <select id="status" name="status" required>
+                <option value="Quarantined">Quarantined (En cuarentena)</option>
+                <option value="Scanning">Scanning (Escaneando)</option>
+                <option value="Cataloged">Cataloged (Catalogada)</option>
+                <option value="Decommissioned">Decommissioned (Desmantelada)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="sector">Sector o bioma</label>
+              <select id="sector" name="sector" required>
+                <option value="Cráter Norte">Cráter Norte</option>
+                <option value="Subsuelo Alpha">Subsuelo Alpha</option>
+                <option value="Zona Abisal">Zona Abisal</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="collectionDate">Fecha de recolección</label>
+            <input type="date" id="collectionDate" name="collectionDate" required />
+          </div>
+
+          <fieldset class="form-group properties-group">
+            <legend>Propiedades detectadas</legend>
+            <div class="checkbox-grid">
+              <label class="chip-checkbox">
+                <input type="checkbox" name="properties" value="Radioactive" />
+                <span>Radioactive</span>
+              </label>
+              <label class="chip-checkbox">
+                <input type="checkbox" name="properties" value="Organic" />
+                <span>Organic</span>
+              </label>
+              <label class="chip-checkbox">
+                <input type="checkbox" name="properties" value="Crystalline" />
+                <span>Crystalline</span>
+              </label>
+              <label class="chip-checkbox">
+                <input type="checkbox" name="properties" value="Volatile" />
+                <span>Volatile</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submit-btn">
+              Guardar Muestra
+            </button>
+            <button type="button" class="btn btn-secondary" id="cancel-edit-btn" hidden>
+              Cancelar Edición
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Panel derecho: Listado y filtros -->
+      <section class="card list-panel">
+        <div class="list-header">
+          <h2>Muestras Catalogadas</h2>
+          <div class="filters">
+            <select id="filter-sector" aria-label="Filtrar por sector">
+              <option value="all">Todos los sectores</option>
+              <option value="Cráter Norte">Cráter Norte</option>
+              <option value="Subsuelo Alpha">Subsuelo Alpha</option>
+              <option value="Zona Abisal">Zona Abisal</option>
+            </select>
+            <select id="filter-status" aria-label="Filtrar por estado">
+              <option value="all">Todos los estados</option>
+              <option value="Quarantined">Quarantined</option>
+              <option value="Scanning">Scanning</option>
+              <option value="Cataloged">Cataloged</option>
+              <option value="Decommissioned">Decommissioned</option>
+            </select>
+            <button type="button" class="btn btn-outline" id="refresh-btn">Actualizar</button>
+          </div>
+        </div>
+
+        <!-- Contenedor dinámico donde JS insertará las tarjetas -->
+        <div id="samples-container" class="samples-grid">
+          <!-- Tarjeta de ejemplo visual (se puede borrar al conectar JS) -->
+          <article class="sample-card">
+            <div class="sample-card-header">
+              <div>
+                <span class="sample-id">ID: #EX-001</span>
+                <h3>Esfera Bioluminiscente</h3>
+              </div>
+              <span class="badge status-quarantined">Quarantined</span>
+            </div>
+
+            <p class="sample-description">
+              Anomalía orgánica encontrada bajo sedimentos húmedos; emite pulsos de luz azul cada 4 segundos.
+            </p>
+
+            <div class="sample-meta">
+              <span><strong>Sector:</strong> Zona Abisal</span>
+              <span><strong>Fecha:</strong> 2026-12-16</span>
+            </div>
+
+            <div class="sample-tags">
+              <span class="tag tag-organic">Organic</span>
+              <span class="tag tag-volatile">Volatile</span>
+            </div>
+
+            <div class="sample-actions">
+              <button type="button" class="btn btn-sm btn-outline">Editar</button>
+              <button type="button" class="btn btn-sm btn-danger">Eliminar</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
