@@ -130,3 +130,20 @@ function title_and_description_generator(sample: { status: sample_status; proper
     return { title, description };
 }
 
+function log_sample(sample: { status: sample_status; property: sample_property; local: sample_local;}): [string, string, string, sample_status, sample_property, sample_local, Date]{
+
+    let date = random_date(new Date(457, 0, 1), new Date(985, 11, 31));
+    const code = sample_code_generator(sample);
+    const { title, description } = title_and_description_generator({ ...sample, date, code });
+
+    return [code, title, description, sample.status, sample.property, sample.local, date];
+}
+
+function save_logs(logs: [string, string, string, sample_status, sample_property, sample_local, Date][]): void{
+    const fs = require('fs');
+    const path = require('path');
+
+    const logFilePath = path.join(__dirname, 'sample_logs.json');
+
+    fs.writeFileSync(logFilePath, JSON.stringify(logs, null, 2), 'utf-8');
+}
