@@ -1,25 +1,34 @@
 import { registerEnumType } from '@nestjs/graphql';
 
+/**
+ * Estado actual de una muestra planetaria.
+ */
 export enum SampleStatus {
-  QUARANTINED = 'Quarantined',
-  SCANNING = 'Scanning',
-  CATALOGED = 'Cataloged',
-  DECOMMISSIONED = 'Decommissioned',
+  Quarantined = 'Cuarentenada',
+  Scanning = 'Escaneada',
+  Cataloged = 'Catalogada',
+  Decommissioned = 'Decomisionada',
 }
 
+/**
+ * Propiedades físicas/químicas detectadas en una muestra.
+ */
 export enum SampleProperty {
-  RADIOACTIVE = 'Radioactive',
-  ORGANIC = 'Organic',
-  CRYSTALLINE = 'Crystalline',
-  VOLATILE = 'Volatile',
+  Radioactive = 'Radioactiva',
+  Organic = 'Organica',
+  Crystalline = 'Cristalina',
+  Volatile = 'Volatil',
 }
 
-export enum ExplorationSector {
-  CRATER_NORTE = 'Cráter Norte',
-  SUBSUELO_ALPHA = 'Subsuelo Alpha',
-  ZONA_ABISAL = 'Zona Abisal',
+/**
+ * Sector o bioma de exploración donde fue hallada la muestra.
+ */
+export enum SampleLocal {
+  CraterNorth = 'Cráter Norte',
+  SubsoilAlpha = 'Subsuelo Alpha',
+  AbyssalZone = 'Zona Abisal',
 }
 
 registerEnumType(SampleStatus, { name: 'SampleStatus' });
 registerEnumType(SampleProperty, { name: 'SampleProperty' });
-registerEnumType(ExplorationSector, { name: 'ExplorationSector' });
+registerEnumType(SampleLocal, { name: 'SampleLocal' });
