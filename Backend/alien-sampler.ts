@@ -1,3 +1,5 @@
+
+
 enum sample_status{
     Quarantined = "Cuarantenada",
     Scanning = "Escaneada",
