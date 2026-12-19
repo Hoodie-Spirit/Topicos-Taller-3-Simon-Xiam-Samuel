@@ -59,16 +59,16 @@
             <div class="form-group">
               <label for="status">Estado actual</label>
               <select id="status" name="status" required>
-                <option value="Quarantined">Quarantined (En cuarentena)</option>
-                <option value="Scanning">Scanning (Escaneando)</option>
-                <option value="Cataloged">Cataloged (Catalogada)</option>
-                <option value="Decommissioned">Decommissioned (Desmantelada)</option>
+                <option value="Cuarentenada">Quarantined (En cuarentena)</option>
+                <option value="Escaneada">Scanning (Escaneando)</option>
+                <option value="Catalogada">Cataloged (Catalogada)</option>
+                <option value="Decomisionada">Decommissioned (Desmantelada)</option>
               </select>
             </div>
 
             <div class="form-group">
-              <label for="sector">Sector o bioma</label>
-              <select id="sector" name="sector" required>
+              <label for="local">Sector o bioma</label>
+              <select id="local" name="local" required>
                 <option value="Cráter Norte">Cráter Norte</option>
                 <option value="Subsuelo Alpha">Subsuelo Alpha</option>
                 <option value="Zona Abisal">Zona Abisal</option>
@@ -76,32 +76,22 @@
             </div>
           </div>
 
-          <div class="form-group">
-            <label for="collectionDate">Fecha de recolección</label>
-            <input type="date" id="collectionDate" name="collectionDate" required />
-          </div>
-
-          <fieldset class="form-group properties-group">
-            <legend>Propiedades detectadas</legend>
-            <div class="checkbox-grid">
-              <label class="chip-checkbox">
-                <input type="checkbox" name="properties" value="Radioactive" />
-                <span>Radioactive</span>
-              </label>
-              <label class="chip-checkbox">
-                <input type="checkbox" name="properties" value="Organic" />
-                <span>Organic</span>
-              </label>
-              <label class="chip-checkbox">
-                <input type="checkbox" name="properties" value="Crystalline" />
-                <span>Crystalline</span>
-              </label>
-              <label class="chip-checkbox">
-                <input type="checkbox" name="properties" value="Volatile" />
-                <span>Volatile</span>
-              </label>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="property">Propiedad detectada</label>
+              <select id="property" name="property" required>
+                <option value="Radioactiva">Radioactive (Radiactiva)</option>
+                <option value="Organica">Organic (Orgánica)</option>
+                <option value="Cristalina">Crystalline (Cristalina)</option>
+                <option value="Volatil">Volatile (Volátil)</option>
+              </select>
             </div>
-          </fieldset>
+
+            <div class="form-group">
+              <label for="date">Fecha de recolección</label>
+              <input type="date" id="date" name="date" required />
+            </div>
+          </div>
 
           <div class="form-actions">
             <button type="submit" class="btn btn-primary" id="submit-btn">
@@ -127,49 +117,21 @@
             </select>
             <select id="filter-status" aria-label="Filtrar por estado">
               <option value="all">Todos los estados</option>
-              <option value="Quarantined">Quarantined</option>
-              <option value="Scanning">Scanning</option>
-              <option value="Cataloged">Cataloged</option>
-              <option value="Decommissioned">Decommissioned</option>
+              <option value="Cuarentenada">Quarantined</option>
+              <option value="Escaneada">Scanning</option>
+              <option value="Catalogada">Cataloged</option>
+              <option value="Decomisionada">Decommissioned</option>
             </select>
             <button type="button" class="btn btn-outline" id="refresh-btn">Actualizar</button>
           </div>
         </div>
 
         <!-- Contenedor dinámico donde JS insertará las tarjetas -->
-        <div id="samples-container" class="samples-grid">
-          <!-- Tarjeta de ejemplo visual (se puede borrar al conectar JS) -->
-          <article class="sample-card">
-            <div class="sample-card-header">
-              <div>
-                <span class="sample-id">ID: #EX-001</span>
-                <h3>Esfera Bioluminiscente</h3>
-              </div>
-              <span class="badge status-quarantined">Quarantined</span>
-            </div>
-
-            <p class="sample-description">
-              Anomalía orgánica encontrada bajo sedimentos húmedos; emite pulsos de luz azul cada 4 segundos.
-            </p>
-
-            <div class="sample-meta">
-              <span><strong>Sector:</strong> Zona Abisal</span>
-              <span><strong>Fecha:</strong> 2026-12-16</span>
-            </div>
-
-            <div class="sample-tags">
-              <span class="tag tag-organic">Organic</span>
-              <span class="tag tag-volatile">Volatile</span>
-            </div>
-
-            <div class="sample-actions">
-              <button type="button" class="btn btn-sm btn-outline">Editar</button>
-              <button type="button" class="btn btn-sm btn-danger">Eliminar</button>
-            </div>
-          </article>
-        </div>
+        <div id="samples-container" class="samples-grid"></div>
       </section>
     </main>
   </div>
+
+  <script src="app.js"></script>
 </body>
 </html>

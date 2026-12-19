@@ -1,0 +1,36 @@
+[
+  {
+    "id": "QR-01-4787",
+    "title": "Muestra Radioactiva en Cuarentena",
+    "description": "Muestra geológica extraída del Cráter Norte. Presenta alta emisión radiactiva y comportamiento volátil.",
+    "status": "Catalogada",
+    "properties": [
+      "Radioactiva",
+      "Volatil"
+    ],
+    "collectedAt": "2026-12-10T00:00:00.000Z",
+    "sector": "Cráter Norte"
+  },
+  {
+    "id": "SO-02-4544",
+    "title": "Anomalía Biológica Subterránea",
+    "description": "Muestra orgánica extraída del Subsuelo Alpha. Actualmente está siendo escaneada en el laboratorio.",
+    "status": "Escaneada",
+    "properties": [
+      "Organica"
+    ],
+    "collectedAt": "2026-12-12T14:15:00.000Z",
+    "sector": "Subsuelo Alpha"
+  },
+  {
+    "id": "CC-03-1549",
+    "title": "Formación Cristalina Abisal",
+    "description": "Muestra cristalina extraída de la Zona Abisal. Ya fue catalogada y archivada sin riesgos.",
+    "status": "Catalogada",
+    "properties": [
+      "Cristalina"
+    ],
+    "collectedAt": "2026-12-14T18:45:00.000Z",
+    "sector": "Zona Abisal"
+  }
+]
